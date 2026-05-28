@@ -1,0 +1,16 @@
+
+
+services:
+  reverseproxy:
+    build: ./reverse
+    ports:
+      - "8080:443"
+    depends_on:
+      - nginx
+      - apache
+
+  nginx:
+    build: ./nginx
+
+  apache:
+    build: ./apache

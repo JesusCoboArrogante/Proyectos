@@ -1,0 +1,104 @@
+body {
+    background-color: #c9c9c9;
+    margin: 0;
+    padding: 20px;
+}
+
+#form {
+    width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    border: 3px solid #222;
+    border-radius: 15px;
+    padding: 25px 30px;
+}
+
+#encabezado {
+    background-color: #15245f;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+#encabezado h1,
+#encabezado h2 {
+    margin: 5px 0;
+}
+
+.izq,
+.der {
+    width: 48%;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+    min-height: 115px;
+}
+
+.izq {
+    float: left;
+}
+
+.der {
+    float: right;
+}
+
+.caja,
+.cajaList,
+.cajaList1 {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.cajaList {
+    min-height: 95px;
+}
+
+.noCaja {
+    width: 48%;
+    float: left;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+    min-height: 115px;
+    padding-top: 5px;
+}
+
+.linea {
+    margin-right: 8px;
+}
+
+#cp .caja {
+    width: 48%;
+    display: inline-block;
+}
+
+.obligatorio {
+    display: none;
+    color: #c40000;
+    font-size: 15px;
+    margin-top: 6px;
+    font-family: Verdana, sans-serif;
+}
+
+.btn-submit {
+    display: block;
+    clear: both;
+    margin: 25px auto 0 auto;
+    padding: 12px 28px;
+    background-color: #061656;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-submit:hover {
+    background-color: #173291;
+}

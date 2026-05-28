@@ -1,0 +1,20 @@
+services:
+  sftp:
+    image: atmoz/sftp
+    container_name: servidor_sftp_seguro
+    volumes:
+     
+      - ./ssh_keys/sftp_key.pub:/home/miusuario/.ssh/keys/sftp_key.pub:ro
+      - ./datos_compartidos:/home/miusuario/archivos
+      
+    ports:
+      
+      - "2222:22"
+      
+    environment:
+      
+      SFTP_MOTD: "Bienvenido al Servidor SFTP Seguro"
+      
+    command: miusuario::1000:1000:archivos
+    
+    restart: always

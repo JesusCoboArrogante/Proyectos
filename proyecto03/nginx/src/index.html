@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>LeganesJoven
+    </title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='css/archivo.css'>
+    <script language="javascript" type="text/javascript" src="js/validar.js"></script>
+    <script language="javascript" type="text/javascript">
+
+        function mostrar(elemento){
+			elemento.style.display = "block";
+		}
+		
+		function noMostrar(elemento){
+			elemento.style.display = "none";
+		}
+
+		function enFoco(elemento){
+			elemento.style.backgroundColor = "#A870FF";
+            elemento.style.color="white";
+		}
+
+		function saleFoco(elemento){
+			 elemento.style.backgroundColor = "";
+            elemento.style.color = "";
+		}
+
+        
+        function validarFrom() {
+            var res = true;
+            var mensaje = "";
+
+            const nombre = document.getElementById("nombre");
+            const apellido = document.getElementById("apellido");
+            const dni = document.getElementById("dni");
+            const fecha = document.getElementById("fecha");
+            const cp = document.getElementById("Cod");
+            const archivo = document.getElementById("archivo");
+
+            if (!validarString(nombre.value, 2, 120)) {
+                res = false;
+                mensaje += "Nombre es obligatorio entre 2 y 120 caracteres\n";
+            }
+
+            if (!validarString(apellido.value, 2, 80)) {
+                res = false;
+                mensaje += "Apellido es obligatorio entre 2 y 80 caracteres\n";
+            }
+
+            if (!validarDni(dni.value)) {
+                res = false;
+                mensaje += "Dni deber de 9 carracteres (NNNNNNNNL)\n";
+            }
+
+            if (!validarFecha(fecha.value)) {
+                res = false;
+                mensaje += "La fecha deber ser dd/mm/aaaa\n";
+            }
+
+            if (!validarProvincia(cp.value)) {
+                res = false;
+                mensaje += "Codigo provincial es erroneo\n";
+            }
+
+            if (!validarArchivo(archivo.value)) {
+                res = false;
+                mensaje += "El archivo no es válido, debe ser un JPG\n";
+            }
+
+            if (res == false) {
+                alert(mensaje);
+            }
+
+            return res
+        }   
+
+
+        
+
+        function validarStringInside(elemento,min,max,capaerror){ 
+			if(!validarString(elemento.value,min,max)){
+				elemento.style.backgroundColor = "white";
+				elemento.style.borderColor = "red";
+				mostrar(capaerror);
+			} else {
+				elemento.style.backgroundColor = "";
+				elemento.style.borderColor = "";
+				noMostrar(capaerror);
+			}
+		}
+
+        
+
+        function validarDniInside(elemento, capaerror){
+            if(!validarDni(elemento.value)){
+               elemento.style.backgroundColor = "white";
+				elemento.style.borderColor = "red";
+                mostrar(capaerror)
+
+            }else {
+				elemento.style.backgroundColor = "";
+				elemento.style.borderColor = "";
+				noMostrar(capaerror);
+			}
+        }
+
+        function validarFechaInside(elemento,capaerror){
+            if(!validarFecha(elemento.value)){
+                elemento.style.backgroundColor = "white";
+				elemento.style.borderColor = "red";
+                mostrar(capaerror)
+
+            }else {
+				elemento.style.backgroundColor = "";
+				elemento.style.borderColor = "";
+				noMostrar(capaerror);
+			}
+        }
+        function validarBotonesRadioInside(caja,nombre){ 
+			if(!validarBotones(nombre)){
+				caja.style.backgroundColor = "";
+				caja.style.borderColor = "";
+			}else{
+				caja.style.backgroundColor = "beige";
+				caja.style.borderColor = "beige";
+			}
+		}
+
+        function validarArchivoInside(elemento,capaerror){
+            if(!validarArchivo(elemento.value)){
+				 elemento.style.backgroundColor = "white";
+				elemento.style.borderColor = "red";
+                console.log(elemento.value);
+                mostrar(capaerror)
+
+            }else {
+				elemento.style.backgroundColor = "";
+				elemento.style.borderColor = "";
+                console.log(archivo.value);
+				noMostrar(capaerror);
+			}
+        }
+
+        function validarInteresInside(elemento,nombre,capaerror){
+            if(!validarInteres(nombre)){
+                elemento.style.backgroundColor = "white";
+				elemento.style.borderColor = "red";
+                mostrar(capaerror)
+            }else{
+                elemento.style.backgroundColor = "";
+				elemento.style.borderColor = "";
+				noMostrar(capaerror);
+            }
+        }
+
+        function validarProvinciaInside(elemento,capaerror){
+            if(!validarProvincia(elemento.value)){
+                elemento.style.backgroundColor = "white";
+				elemento.style.borderColor = "red";
+                mostrar(capaerror)
+            }else{
+                elemento.style.backgroundColor = "";
+				elemento.style.borderColor = "";
+				noMostrar(capaerror);
+            }
+        }
+
+
+        function recuperarDatos() {
+            var nombre = document.getElementById("nombre");
+            var mensCorrecto = "Nombre: " + nombre.value + "\nApellido: " + apellido.value + "\nDNI: " + dni.value + "\nFecha: " + fecha.value
+
+            mensCorrecto += "\nSexo:"
+            if (h.checked) {
+                mensCorrecto += "Hombre";
+            } else if (m.checked) {
+                mensCorrecto += "Mujer";
+            }
+
+            mensCorrecto += "\nIntereses: "
+            lista = document.getElementById("interes");
+            var cont = 0;
+            for(var i = 0; i < lista.length; i++){
+                if (lista[i].selected) {
+                    if(cont == 0) { 
+                        mensCorrecto += lista[i].value
+                    }else{
+                        mensCorrecto += ", " + lista[i].value;
+                        cont++;
+                    }
+
+                
+                }
+            }
+
+            mensCorrecto += "\nCodigo Postal: " + document.getElementById("Cod").value;
+
+            mensCorrecto += "\nProvincia: " + document.getElementById("provincia").value;
+
+            var situacion = document.getElementById("situacion");
+            mensCorrecto += "\nSituacion Laboral: " + situacion.options[situacion.selectedIndex].text + ". \n";
+
+            return mensCorrecto;
+        }
+        
+
+    </script>
+</head>
+<body>
+    <div id="cuerpo">
+        
+        
+        <form action="javascript:alert(recuperarDatos())" id="form" onsubmit="return validarFrom()">
+            <div id="encabezado">
+                <h1 id="titutlo">De Jovenes Leganes</h1>
+                <h2 id="subtitulo">Unete Al Club</h2>
+                <h3>NGIXN</h3>
+                </div>
+            <div class="izq">
+                <label>Nombre: </label>
+                <br> 
+                <input class = "caja" id="nombre" type="text" name="nombre" 
+                onfocus="enFoco(this)" 
+                onblur="saleFoco(this); validarStringInside(this,2,120,errorNombre)"
+                max="60">
+            <p class="obligatorio" id="errorNombre">Nombre es obligatorio entre 2 y 60 caracteres</p>
+
+            </div>
+            
+            <div class="der">
+                <label>Apellido: </label>
+                <br>
+                 <input class="caja" id="apellido" type="text" name="apellido" onfocus="enFoco(this)" onblur="saleFoco(this); validarStringInside(this,2,80,errorApellido)" max ="80">
+                 <p class="obligatorio" id="errorApellido">Apellido debe ser entre 2 y 80</p>
+            </div>
+
+            <div class="izq">
+                <label>DNI: </label>
+                <br>
+                <input class="caja" id="dni" type="text" name="dni" onfocus="enFoco(this)" onblur="saleFoco(this);validarDniInside(this,errorDni)" max ="9">
+                <p class="obligatorio" id="errorDni">Dni deber de 9 carracteres (NNNNNNNNL)</p>
+            </div>
+
+            <div class="der">
+                <label>Fecha: </label>
+                <br>
+                <input class="caja" id="fecha" type="text" name="fecha" onfocus="enFoco(this)" onblur="saleFoco(this); validarFechaInside(this,errorFecha)">
+                <p class="obligatorio" id="errorFecha"> La fecha deber ser dd/mm/aaaa</p>
+            </div>
+            
+            <div class="noCaja" id="sexo" onmouseover="enFoco(this);" onmouseout="saleFoco(this);validarBotonesRadioInside(sexo,'sexo');" class="izq">
+                <label id="sexo1">Sexo: </label>
+                <br>
+                <label>H</label>
+                <input class="linea" id="h" type="radio" name="sexo">
+                <label>M</label>
+                <input class="linea" id="m" type="radio" name="sexo">
+                
+            </div>
+
+            <div class="der">
+                <label>Subir DNI:</label>
+                <br>
+                <input class="caja" id="archivo" type="file" nombre="file"  onfocus="enFoco(this);"onchange="saleFoco(this); validarArchivoInside(this, errorArchivo)" onblur="saleFoco(this); validarArchivoInside(this,errorArchivo)">
+                <p class="obligatorio" id="errorArchivo">formato de archivo es erroneo debe ser .jpg</p>
+            </div>
+
+            <div class="izq">
+                <label>Interes:</label>
+                <br>
+               
+                <select name="interes" class="cajaList" multiple id="interes" nombre="interes" onfocus="enFoco(this);" onblur="saleFoco(this);validarInteresInside(interes,'interes',errorInteres)">
+                    <option>literatura</option>
+                    <option>musica</option>
+                    <option>cocina</option>
+                    <option>deporte</option>
+                </select>
+                <p class="obligatorio"  id="errorInteres">Debes seleccionar minimo un interes</p>
+                
+            </div>
+
+            <div class="der">
+                <label>CP:</label>
+                <br>
+                <div id="cp">
+                    <input class="caja" id="Cod" name="cod" type="text" onfocus="enFoco(this)" onblur="saleFoco(this); validarProvinciaInside(this,errorCodigo)">
+                    <input class="caja" id="provincia" name="provincia" type="text" readonly >
+                </div>
+        
+                <p class="obligatorio" id="errorCodigo">Codigo provincial es erroneo</p>
+
+            </div>
+
+           <div class="izq">
+				<label class="linea">Laboral: </label>
+                <br>
+				<select class="cajaList1" id="situacion" name="situacion" onfocus="enFoco(this);" onblur="saleFoco(this)">
+  					<option value="29">Desempleado</option>
+  					<option value="05">Trabajador</option>
+                    <option value="0" selected="selected">Estudiante</option>
+				</select>
+			</div>
+
+
+            <div>
+                   <button id="submit" type="submit" class="btn-submit" onmouseover="enFoco(this);" onmouseout="saleFoco(this);">Enviar</button>
+            </div>
+
+            </form>
+        <br>
+   
+    </div>
+    
+</body>
+</html>
